@@ -1,6 +1,6 @@
 # Are We Done Here
 
-<img src="assets/banner.png" width="100%" alt="are-we-done-here: the exit check for coding agents. A clay robot holds up a green checklist with every item ticked.">
+<img src="assets/banner.png" width="100%" alt="/are-we-done-here: the exit check for coding agents. A clay robot holds up a green checklist with every item ticked.">
 
 This skill checks the question you ask at the end of a Codex or Claude Code session: are we done here?
 
