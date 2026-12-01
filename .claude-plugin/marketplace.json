@@ -1,0 +1,15 @@
+{
+  "name": "are-we-done-here-marketplace",
+  "description": "Session completion skills for coding assistants.",
+  "owner": {
+    "name": "Isaiah Kim"
+  },
+  "plugins": [
+    {
+      "name": "are-we-done-here",
+      "source": "./",
+      "description": "Close the session or list what remains.",
+      "version": "0.1.0"
+    }
+  ]
+}

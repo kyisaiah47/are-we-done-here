@@ -1,0 +1,4 @@
+interface:
+  display_name: "Are We Done Here"
+  short_description: "Audit the whole session, then close it or list what is left"
+  default_prompt: "Use $are-we-done-here to check every request in this session and close it only if everything is delivered and verified."

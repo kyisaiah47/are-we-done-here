@@ -1,0 +1,20 @@
+{
+  "name": "are-we-done-here-marketplace",
+  "interface": {
+    "displayName": "Are We Done Here"
+  },
+  "plugins": [
+    {
+      "name": "are-we-done-here",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

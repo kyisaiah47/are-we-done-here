@@ -1,0 +1,15 @@
+{
+  "name": "are-we-done-here",
+  "version": "0.1.0",
+  "description": "The skill reads the whole session, checks what remains, then closes the session or lists the remaining work in Codex or Claude Code.",
+  "author": {
+    "name": "Isaiah Kim"
+  },
+  "license": "LicenseRef-Isaiah-Kim-Skills",
+  "keywords": [
+    "skills",
+    "verification",
+    "session"
+  ],
+  "displayName": "Are We Done Here"
+}

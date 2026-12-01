@@ -1,0 +1,36 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "are-we-done-here",
+  "version": "0.1.0",
+  "description": "The skill reads the whole session, checks what remains, then closes the session or lists the remaining work in Codex or Claude Code.",
+  "author": {
+    "name": "Isaiah Kim"
+  },
+  "license": "LicenseRef-Isaiah-Kim-Skills",
+  "keywords": [
+    "skills",
+    "codex",
+    "claude-code",
+    "verification",
+    "session"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Are We Done Here",
+        "shortDescription": "Close the session or list what remains",
+        "longDescription": "The skill reads the whole session, checks what remains, then closes the session or lists the remaining work in Codex or Claude Code. Supports Codex and Claude Code.",
+        "developerName": "Isaiah Kim",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Are we done here?"
+        ],
+        "composerIcon": "./assets/icon.svg",
+        "logo": "./assets/icon.svg"
+      },
+      "publication": {
+        "release_notes": "First release."
+      }
+    }
+  }
+}
