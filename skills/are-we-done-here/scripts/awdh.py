@@ -304,7 +304,7 @@ class Ledger:
             self.cwds.append(cwd)
 
     def add_request(self, line, ts, text, source):
-        text = text or ""
+        text = text if isinstance(text, str) else _claude_text(text) if isinstance(text, list) else ""
         if not text.strip():
             return
         self.requests.append({
@@ -367,7 +367,8 @@ def parse_claude(path: Path) -> Ledger:
             if t == "attachment":
                 a = o.get("attachment") or {}
                 if a.get("type") == "queued_command":
-                    prompt = a.get("prompt") or ""
+                    # A queued message with an image or file arrives as a list of content blocks.
+                    prompt = _claude_text(a.get("prompt") or "")
                     origin = (a.get("origin") or {}).get("kind")
                     if origin == "human" and "<task-notification>" not in prompt:
                         led.add_request(ln, a.get("timestamp") or ts, prompt, "queued message")

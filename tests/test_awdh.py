@@ -329,3 +329,28 @@ class Classification(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class QueuedImageMessage(unittest.TestCase):
+    """A message queued mid-turn with an image attached arrives as a list of content blocks (2026-12-01)."""
+
+    def test_list_prompt_is_read_as_text(self):
+        tmp = Path(tempfile.mkdtemp(prefix="awdh-img-"))
+        try:
+            rows = [
+                {"type": "user", "timestamp": "2026-12-01T00:00:00Z", "cwd": str(tmp),
+                 "message": {"role": "user", "content": "rename load_config"}},
+                {"type": "attachment", "timestamp": "2026-12-01T00:01:00Z", "cwd": str(tmp),
+                 "attachment": {"type": "queued_command", "origin": {"kind": "human"},
+                                "prompt": [{"type": "text", "text": "also fix this banner"},
+                                           {"type": "image", "source": {"type": "base64", "data": "AAAA"}}]}},
+            ]
+            path = tmp / "t.jsonl"
+            path.write_text("\n".join(json.dumps(r) for r in rows) + "\n")
+            r = subprocess.run([sys.executable, str(SCRIPT), "digest", "--json", "--transcript", str(path)],
+                               capture_output=True, text=True, cwd=tmp)
+            self.assertIn(r.returncode, (0, 3), r.stderr)
+            reqs = [q["text"] for q in json.loads(r.stdout)["requests"]]
+            self.assertIn("also fix this banner", reqs)
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
