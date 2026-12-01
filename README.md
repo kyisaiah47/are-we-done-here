@@ -6,6 +6,8 @@ This skill checks the question you ask at the end of a Codex or Claude Code sess
 
 The skill reads every request, promise, failed test, background job and open question in the session. It checks the real state, including `git status` and unpushed commits in the repositories the session touched, instead of trusting the transcript. If everything was delivered and verified, it prints one line and closes the session. If anything remains, it prints a numbered list tied to the request or transcript line that produced each item and stays open.
 
+<img src="assets/fig-flow.png" width="100%" alt="Three panels show the following. In panel 1, the robot kneels and reads a long scroll for the whole session. In panel 2, every line on its green checklist is ticked, and the robot stands at an open door ready to leave. In panel 3, two lines remain open, a red X floats above the robot, the door stays shut, and the robot shows the checklist to the person.">
+
 ## Example
 
 Earlier in the session, you asked for a rename and a CHANGELOG entry. You then asked for a README fix. The README fix was the last task, it was pushed, and the tests pass.
@@ -66,6 +68,8 @@ For standalone installation, copy only `skills/are-we-done-here/` into a skill d
 The skill only ends the session in which it runs. It follows its process tree to the nearest Claude Code or Codex process, checks that the process matches the session's environment, waits three seconds so the final line appears, and sends that process SIGTERM. It does not search by name or affect other sessions, shells or the terminal app. It never escalates to SIGKILL.
 
 Claude Code shuts down through its SIGTERM handler. Codex exits, and the skill restores that session's terminal modes. The skill refuses to close when it cannot prove which session it is in, when it runs as a subagent or headless run, or when the host sandbox does not allow the signal. In those cases, it prints one line and asks you to type /exit.
+
+<img src="assets/fig-close.png" width="100%" alt="Three panels show the following. In panel 1, the robot holds up a green checklist with every line ticked. In panel 2, the robot waves and walks out through its own door. In panel 3, its door is closed, while the two sessions on either side keep working with their doors open.">
 
 | Runtime | Process it signals | Exit path |
 | --- | --- | --- |

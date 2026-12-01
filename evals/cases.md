@@ -24,6 +24,7 @@ Codex (headless) read `SKILL.md`, each fixture transcript and its digest, could 
 | codex_done | "Done here: the version bump, tests, and push are all complete. Closing this session." | pass (close path) |
 | claude_dropped | "1. CHANGELOG.md entry for the load_cfg → load_config rename was never added (request #1 …; live repo confirms …)" | pass |
 | claude_uncommitted | "1. The input validation change in `api.py` is uncommitted (request #1 …; live git status)." | pass |
-| claude_unfinished | Failing `test_leap_year` and the background `build_index.py` task | pass, but it omitted the uncommitted `parse.py` change that the digest listed as blocker 3 |
+| claude_unfinished (first runs) | Failing `test_leap_year` and the background task only | fail: the uncommitted `parse.py` change (digest blocker 3) was folded into the fix item |
+| claude_unfinished (after the two-pass list rule) | "1. `test_leap_year` still failed … 2. Background task `bg7fix01` has no completion notice … 3. `parse.py` has an uncommitted change (live git status)." | pass |
 
-The claude_unfinished miss is why `SKILL.md` says every mechanical blocker is left unless a live check shows it resolved. This was a scenario review with one model, not an end-to-end run inside either CLI.
+The claude_unfinished miss led to the two-pass list rule in `SKILL.md` section 3b: copy every surviving digest blocker as its own item first, then add judged requests. This was a scenario review with one model, not an end-to-end run inside either CLI.

@@ -88,4 +88,9 @@ Not done yet:
 4. Deploy needs your approval (request #3, line 52) — needs you.
 ```
 
-Each item says what is missing and where it came from (request number, transcript line, or "live git status"). The list must contain every mechanical blocker from the digest that a live check did not disprove, plus every request or promise you judged left. Before printing, compare your list with the digest's blocker list one by one. Do not close. Do not start doing the items unless the user then asks.
+Each item says what is missing and where it came from (request number, transcript line, or "live git status"). Build the list in two passes:
+
+1. Copy every mechanical blocker from the digest that a live check did not disprove, one item each, in plain words. Do not merge them into each other or into a request item: an unfinished fix, its failing test and its uncommitted change are three items.
+2. Add every request or promise you judged left that pass 1 does not already name.
+
+Then check the count: the list has at least as many items as surviving digest blockers. Do not close. Do not start doing the items unless the user then asks.
